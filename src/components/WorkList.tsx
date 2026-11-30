@@ -7,7 +7,7 @@ import { gsap, useGSAP, prefersReducedMotion, revealIn } from "@/lib/gsap";
 import { SectionHead } from "./SectionHead";
 import { RollText } from "./Roll";
 
-/** One row on the homepage = one field of work (SEO, Web, Content, Event). */
+/** One row on the homepage = one field of work (SEO, Web, Content). */
 export type WorkItem = {
   slug: string;
   title: string;
@@ -32,34 +32,49 @@ export function WorkList({ items, total }: { items: WorkItem[]; total: number })
 
       const list = listRef.current!;
       const preview = previewRef.current!;
-      gsap.set(preview, { xPercent: -50, yPercent: -50, scale: 0.7 });
+      // preview sits beside the cursor (not under it) so the hovered title stays readable
+      gsap.set(preview, { xPercent: 0, yPercent: -50, scale: 0.7, transformOrigin: "left center" });
+      const GAP = 28;
+      const placeX = (x: number) => {
+        const w = preview.offsetWidth;
+        return x + GAP + w < window.innerWidth - 16 ? x + GAP : x - GAP - w; // flip near the right edge
+      };
       const xTo = gsap.quickTo(preview, "x", { duration: 0.7, ease: "power3" });
       const yTo = gsap.quickTo(preview, "y", { duration: 0.7, ease: "power3" });
 
       let current = -1;
+      let visible = false;
       let z = 1;
+      let px = -1;
+      let py = -1;
 
-      const show = () => gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "expo.out" });
-      const hide = () => gsap.to(preview, { autoAlpha: 0, scale: 0.7, duration: 0.5, ease: "power3.out" });
-
-      const onMove = (e: PointerEvent) => {
-        xTo(e.clientX);
-        yTo(e.clientY);
+      const show = () => {
+        if (visible) return;
+        visible = true;
+        gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "expo.out", overwrite: "auto" });
       };
-      const onEnterList = (e: PointerEvent) => gsap.set(preview, { x: e.clientX, y: e.clientY });
-      const onLeaveList = () => {
-        hide();
+      const hide = () => {
         current = -1;
+        if (!visible) return;
+        visible = false;
+        gsap.to(preview, { autoAlpha: 0, scale: 0.7, duration: 0.35, ease: "power3.out", overwrite: "auto" });
       };
-      const onOver = (e: PointerEvent) => {
-        const row = (e.target as HTMLElement).closest<HTMLElement>(".work__item");
-        if (!row) return;
+
+      // Which row is under the pointer right now? Checked on mouse move AND on scroll,
+      // because scrolling moves the rows under a still mouse without any pointer events.
+      const sync = () => {
+        if (px < 0) return;
+        const el = document.elementFromPoint(px, py);
+        const row = el?.closest<HTMLElement>(".work__item");
+        if (!row || !list.contains(row)) return hide();
+
         const i = Number(row.dataset.index);
         if (i === current) return;
         current = i;
 
         const layer = preview.querySelector<HTMLElement>(`[data-layer="${i}"]`);
-        if (!layer) return void hide(); // no image yet for this project
+        if (!layer) return hide(); // no image yet for this field
+        if (!visible) gsap.set(preview, { x: placeX(px), y: py });
         show();
         layer.style.zIndex = String(++z);
         gsap.fromTo(
@@ -69,15 +84,25 @@ export function WorkList({ items, total }: { items: WorkItem[]; total: number })
         );
       };
 
-      list.addEventListener("pointermove", onMove);
-      list.addEventListener("pointerenter", onEnterList);
-      list.addEventListener("pointerleave", onLeaveList);
-      list.addEventListener("pointerover", onOver);
+      const onMove = (e: PointerEvent) => {
+        px = e.clientX;
+        py = e.clientY;
+        xTo(placeX(px));
+        yTo(py);
+        sync();
+      };
+      const onLeaveWindow = () => {
+        px = -1;
+        hide();
+      };
+
+      window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("scroll", sync, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeaveWindow);
       return () => {
-        list.removeEventListener("pointermove", onMove);
-        list.removeEventListener("pointerenter", onEnterList);
-        list.removeEventListener("pointerleave", onLeaveList);
-        list.removeEventListener("pointerover", onOver);
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("scroll", sync);
+        document.documentElement.removeEventListener("pointerleave", onLeaveWindow);
       };
     },
     { scope: root }

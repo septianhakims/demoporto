@@ -78,7 +78,7 @@ export function DisciplineView({ title, intro, services, cta, items, others }: P
       {items.length > 0 ? (
         <ul className="archive__grid">
           {items.map((p, i) => (
-            <ProjectCard key={p.slug} item={p} index={i + 1} meta={`${p.category} · ${p.year}`} />
+            <ProjectCard key={p.slug} item={p} index={i + 1} meta={`${p.category} · ${p.year}`} eager={i < 2} />
           ))}
         </ul>
       ) : (

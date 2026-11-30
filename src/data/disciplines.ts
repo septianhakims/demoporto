@@ -30,29 +30,21 @@ export const disciplines = [
     slug: "web-developer",
     title: "Web Developer",
     intro:
-      "I build WordPress websites that load fast, work on every screen and are easy for the owner to update without calling a developer.",
-    services: ["WordPress", "Company Profiles", "Landing Pages", "Speed Optimisation"],
+      "I build websites that load fast and work on every screen: in WordPress when the owner wants to update it themselves, or in Next.js when it needs to be custom.",
+    services: ["WordPress", "Next.js & React", "Company Profiles", "Landing Pages", "Speed Optimisation"],
     cta: "Need a website?",
   },
   {
     slug: "content-creation",
     title: "Content Creation",
     intro:
-      "Video, photo and social content built around one clear idea, from concept and shooting to the final edit.",
-    services: ["Video Production", "Photography", "Editing", "Social Media Content"],
+      "Video, photo and social content built around one clear idea, from concept and shooting to the final edit, including content and coverage for communities and events.",
+    services: ["Video Production", "Photography", "Editing", "Social Media Content", "Event Content"],
     cta: "Need content for your brand?",
-  },
-  {
-    slug: "event-organization",
-    title: "Event Organization",
-    intro:
-      "Planning and running events on the ground, from the first rundown and crew briefing to documentation people still share afterwards.",
-    services: ["Event Planning", "Production", "Crew Coordination", "Event Documentation"],
-    cta: "Planning an event?",
   },
 ] as const satisfies readonly DisciplineInfo[];
 
-/** "seo-specialist" | "web-developer" | "content-creation" | "event-organization" */
+/** "seo-specialist" | "web-developer" | "content-creation" */
 export type DisciplineSlug = (typeof disciplines)[number]["slug"];
 export type Discipline = (typeof disciplines)[number];
 

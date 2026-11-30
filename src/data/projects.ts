@@ -6,7 +6,7 @@ import { disciplines, type DisciplineSlug } from "./disciplines";
  * Nambah projek baru = tambah satu objek di array `projects`.
  * Halaman /work/<discipline>/<slug> dibuat otomatis.
  * `discipline` wajib salah satu dari: "seo-specialist", "web-developer",
- * "content-creation", "event-organization" (lihat disciplines.ts).
+ * "content-creation" (lihat disciplines.ts).
  *
  * Gambar disimpan di: public/images/projects/<slug>/
  *   cover.jpg  → gambar utama (dipakai juga untuk preview di homepage)
@@ -19,12 +19,35 @@ export type GalleryItem = {
   caption?: string;
   /** "full" = lebar penuh, "half" = dua gambar berdampingan */
   layout?: "full" | "half";
+  /**
+   * "screenshot" = tampilkan gambar utuh di atas panel gelap, tanpa dipotong
+   * (cocok untuk screenshot Search Console, Analytics, Yoast, dll.)
+   */
+  style?: "photo" | "screenshot";
 };
 
 /** Angka hasil, tampil besar. Contoh: { value: "+240%", label: "Organic traffic" } */
 export type Stat = {
   value: string;
   label: string;
+};
+
+/** Satu postingan media sosial di dalam projek (lihat `posts`). */
+export type Post = {
+  /** link postingan Instagram (kosongkan kalau karyanya file sendiri) */
+  url?: string;
+  /**
+   * File video sendiri di public/, contoh: "/videos/personal-work/edit-1.mp4".
+   * Kalau diisi, kartu memutar video ini langsung di website (bukan buka Instagram).
+   */
+  file?: string;
+  /** jenis konten = tombol filter, contoh: ["Match"], ["Funny"], ["Sponsor", "Graphic Design"] */
+  types: string[];
+  /** gambar / thumbnail yang disimpan sendiri di public/images/projects/<slug>/ */
+  image: string;
+  caption?: string;
+  /** true = reels / video → ada tanda ▶ */
+  video?: boolean;
 };
 
 export type Project = {
@@ -47,6 +70,23 @@ export type Project = {
   link?: string;
   /** link skripsi di repository kampus → tombol "Read the thesis ↗" */
   paper?: string;
+  /**
+   * Link postingan atau akun Instagram → tombol "View on Instagram ↗".
+   * Contoh: "https://www.instagram.com/namaakun/" atau link satu postingan.
+   */
+  instagram?: string;
+  /**
+   * Reels / postingan Instagram yang diputar langsung di halaman projek.
+   * Copy link dari Instagram (⋯ → Copy link), contoh:
+   *   reels: ["https://www.instagram.com/reel/ABC123xyz/"],
+   * Bisa dari akun lu atau akun klien, asal postingannya publik.
+   */
+  reels?: string[];
+  /**
+   * Kumpulan postingan dengan filter per jenis konten (Match, Funny, Sponsor, …).
+   * Tombol filter dibuat otomatis dari isi `types`.
+   */
+  posts?: Post[];
   /** satu kalimat ringkas, tampil besar di bagian overview */
   summary: string;
   /** paragraf penjelasan */
@@ -61,24 +101,149 @@ const img = (slug: string, file: string) => `/images/projects/${slug}/${file}`;
 
 export const projects: Project[] = [
   {
-    slug: "brand-campaign",
-    title: "Brand Campaign",
+    slug: "anak-padel-series",
+    title: "Anak Padel Series",
     discipline: "content-creation",
-    category: "Campaign",
+    category: "Social Media",
     year: 2026,
-    role: ["Creative Direction", "Video", "Editing"],
-    client: "Client Name",
+    role: ["Content Creation", "Graphic Design", "Social Media"],
+    client: "Anak Padel Series × Dugout Club",
+    context: "Liga Padel Dugout Season 6 · Jul – Sep 2026",
+    tools: ["CapCut", "Canva"],
     summary:
-      "A short campaign built around one simple idea, shot in two days and cut for every platform.",
+      "Content creator for Anak Padel Series, producing short-form video and graphic design for the community's Instagram throughout Liga Padel Dugout Season 6.",
     description: [
-      "Write the background of the project here: who it was for, what the goal was, and what made it challenging.",
-      "Then explain your approach and what you were responsible for, and close with the result: reach, engagement, or feedback from the client.",
+      "Anak Padel Series is a padel community in BSD City, Tangerang, and the organiser of Liga Padel Dugout. From July to September 2026 I handled its Instagram content for Season 6, covering the league from match days to sponsor announcements and community moments.",
+      "My work covered the full content cycle: planning ideas, shooting on location, editing short-form videos in CapCut, and designing feed posts and announcements in Canva. The goal was to keep the account active and consistent throughout the season, balancing informative posts with lighter, entertaining content that keeps the community engaged.",
+      "Graphic design work included sponsor announcements such as the official jersey reveal for Syamanah, the league's main sponsor, designed to give the sponsor clear visibility while staying consistent with the league's visual identity.",
     ],
-    cover: img("brand-campaign", "cover.jpg"),
+    instagram: "https://www.instagram.com/anakpadelseries/",
+    posts: [
+      {
+        url: "https://www.instagram.com/p/DbGLy0smrqn/",
+        types: ["Graphic Design"],
+        image: img("anak-padel-series", "syamanah-jersey.jpg"),
+        caption: "Syamanah, official jersey apparel",
+      },
+      {
+        url: "https://www.instagram.com/reel/Db3LTIqyAjg/",
+        types: ["Video"],
+        image: img("anak-padel-series", "pov-bola-lob.jpg"),
+        caption: "POV: dapet bola lob",
+        video: true,
+      },
+      {
+        url: "https://www.instagram.com/reel/DcIsGVxi8CS/",
+        types: ["Video"],
+        image: img("anak-padel-series", "lomba-agustusan.jpg"),
+        caption: "Lomba Agustusan, HUT RI ke-81",
+        video: true,
+      },
+
+  {
+    file: "/videos/personal-work/edit-1.mp4",
+    types: ["Video Editing"],
+    image: img("personal-work", "edit-1.jpg"),
+    caption: "Judul singkat karyanya",
+  },
+    ],
+    cover: img("anak-padel-series", "cover.jpg"),
+    gallery: [],
+  },
+  {
+    // ===== KALIO RAYA — lengkapi: periode, tools, link IG akun, postingan lain =====
+    slug: "kalio-raya",
+    title: "Kalio Raya",
+    discipline: "content-creation",
+    category: "Social Media",
+    year: 2026,
+    role: ["Content Creation", "KOL Collaboration"],
+    client: "Kalio Raya",
+    summary:
+      "Social media content for Kalio Raya, a food brand, including collaborations with KOLs to introduce its menu to new audiences.",
+    description: [
+      "Kalio Raya is a food brand that relies on social media to bring in new customers. Alongside the brand's own content, I worked with KOLs (key opinion leaders) on collaboration videos, so the menu reached audiences who already trust those creators.",
+      "One example is a short video featuring Kalio Raya's pecel, presented as a pecel that's different from the usual: close-up shots of the sauce being poured over the rice, made to stop people mid-scroll and make them hungry.",
+    ],
+    posts: [
+      {
+        url: "https://www.instagram.com/reel/DOVVtcLkj9p/",
+        types: ["KOL Collaboration"],
+        image: img("kalio-raya", "kol-pecel.jpg"),
+        caption: "Cobain makan pecel yang berbeda dari pecel biasanya",
+        video: true,
+      },
+      {
+        url: "https://www.instagram.com/reel/DOacSFYChAy/",
+        types: ["Video"],
+        image: img("kalio-raya", "bumbu-kalio.jpg"),
+        caption: "“Bumbu kalionya mana?”",
+        video: true,
+      },
+    ],
+    cover: img("kalio-raya", "cover.jpg"),
+    gallery: [],
+  },
+  {
+    // ===== PROJEK PRIBADI — tambahkan karya di `posts` =====
+    slug: "personal-work",
+    title: "Personal Work",
+    discipline: "content-creation",
+    category: "Personal Project",
+    year: 2026,
+    role: ["Video Editing", "Graphic Design"],
+    tools: ["CapCut", "Canva"],
+    summary:
+      "Self-initiated video edits and graphic design, made outside client work to explore new styles and sharpen my craft.",
+    description: [
+      "Not every piece starts with a brief. These are personal projects where I try new editing techniques, pacing and visual styles without the constraints of a client.",
+      "Working this way keeps my skills moving forward, and many of the ideas tested here end up in the content I make for brands.",
+    ],
+    posts: [
+      {
+        file: "/videos/personal-work/edit-1.mp4",
+        types: ["Video Editing"],
+        image: img("personal-work", "edit-1.jpg"),
+        caption: "Kinetic typography edit #1",
+      },
+      {
+        file: "/videos/personal-work/edit-2.mp4",
+        types: ["Video Editing"],
+        image: img("personal-work", "edit-2.jpg"),
+        caption: "Kinetic typography edit #2",
+      },
+      {
+        file: "/videos/personal-work/edit-3.mp4",
+        types: ["Video Editing"],
+        image: img("personal-work", "edit-3.jpg"),
+        caption: "Kinetic typography edit #3",
+      },
+    ],
+    cover: img("personal-work", "cover.jpg"),
+    gallery: [],
+  },
+  {
+    slug: "portfolio-website",
+    title: "Portfolio Website",
+    discipline: "web-developer",
+    category: "Personal Project",
+    year: 2026,
+    role: ["Design", "Front-end Development", "Technical SEO"],
+    tools: ["Next.js", "TypeScript", "React", "GSAP", "Lenis", "Git"],
+    summary:
+      "The website you're on: a fast, minimalist portfolio where every field and project gets its own page, built from a single data file.",
+    description: [
+      "I wanted a portfolio that feels editorial and calm, but still shows that I can build for the web. The design is mostly typography and space: one big headline, a black-and-white photo, and small details instead of heavy effects.",
+      "It's built with Next.js and TypeScript. All projects live in one typed data file, and the homepage, the field pages and each project page are generated from it, so adding a project means adding one entry. The hero swaps between three photos of me as the mouse moves across the screen, and cycles through them automatically on phones. Motion runs on GSAP with Lenis smooth scrolling, animating only transform and opacity so it stays smooth, and it switches off for visitors who prefer reduced motion.",
+      "Because I also work in SEO, the site is built to be found: every page is pre-rendered, with its own title, description and canonical URL, plus an automatic sitemap, a generated social preview image, and structured data for my profile and page breadcrumbs.",
+    ],
+    cover: img("portfolio-website", "cover.jpg"),
     gallery: [
-      { src: img("brand-campaign", "01.jpg"), layout: "full" },
-      { src: img("brand-campaign", "02.jpg"), layout: "half" },
-      { src: img("brand-campaign", "03.jpg"), layout: "half" },
+      { src: img("portfolio-website", "01-hero.png"), layout: "full", style: "screenshot", caption: "Homepage hero" },
+      { src: img("portfolio-website", "02-hero-laptop.png"), layout: "full", style: "screenshot", caption: "Moving the mouse to the right switches the photo and label" },
+      { src: img("portfolio-website", "03-work.png"), layout: "full", style: "screenshot", caption: "Work, grouped by field" },
+      { src: img("portfolio-website", "04-project.png"), layout: "full", style: "screenshot", caption: "Project page with results and screenshots" },
+      { src: img("portfolio-website", "05-mobile.png"), layout: "full", style: "screenshot", caption: "Mobile" },
     ],
   },
   {
@@ -112,123 +277,67 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "festival-recap",
-    title: "Festival Recap",
-    discipline: "event-organization",
-    category: "Festival",
-    year: 2025,
-    role: ["Event Production", "Photography"],
-    client: "Client Name",
-    summary:
-      "Three days on the ground, from crew briefing to the final recap video the morning after.",
-    description: [
-      "Describe the event, your role in the production, and how the team was organized.",
-      "Share what you captured and how the content was used afterwards.",
-    ],
-    cover: img("festival-recap", "cover.jpg"),
-    gallery: [
-      { src: img("festival-recap", "01.jpg"), layout: "half" },
-      { src: img("festival-recap", "02.jpg"), layout: "half" },
-      { src: img("festival-recap", "03.jpg"), layout: "full" },
-    ],
-  },
-  {
-    // ===== PROJEK SKRIPSI — isi data asli nanti =====
-    slug: "thesis-seo",
-    title: "SEO Thesis",
+    slug: "gafumi-store",
+    title: "Gafumi Store",
     discipline: "seo-specialist",
-    category: "Thesis",
-    year: 2025,
-    role: ["Research", "Web Development", "SEO"],
-    context: "Undergraduate Thesis · University Name",
-    tools: ["WordPress", "Google Search Console", "Google Analytics", "PageSpeed Insights"],
+    category: "E-commerce SEO",
+    year: 2026,
+    role: ["Keyword Research", "On-page SEO", "Search Console"],
+    client: "Gafumi Store",
+    tools: ["WordPress", "WooCommerce", "Yoast SEO", "Google Search Console"],
     summary:
-      "Built and optimised a website as a research case, then measured how on-page SEO changed its visibility on Google.",
+      "Optimised a kids' clothing product page so it shows up on Google for the exact words parents type when they search.",
     description: [
-      "Problem: the question your thesis tried to answer, in one or two plain sentences.",
-      "Approach: the method you used, for example keyword research, on-page optimisation and technical fixes, and the tools you measured with.",
-      "Result: the numbers from your testing, such as ranking positions, clicks, impressions or performance scores before and after.",
+      "Gafumi Store sells children's clothing through its own website. On Google, its product pages compete with marketplaces and social media shops such as Tokopedia and Instagram.",
+      "For the Kaos Anak Explorer product page I set \"kaos anak explorer\" as the focus keyphrase in Yoast SEO, then wrote the SEO title, a short URL slug and a meta description around it, describing the product the way a parent would search for it.",
+      "Google Search Console confirmed the page was indexed, and it appeared in Google results for \"kaos anak explorer\" with its own title, description and price, alongside Tokopedia and Instagram. The store has since closed; the screenshots below were taken while it was live.",
     ],
     stats: [
-      { value: "Top 3", label: "Target keyword" },
-      { value: "+180%", label: "Impressions" },
-      { value: "98", label: "SEO score" },
+      { value: "Indexed", label: "Google Search Console" },
+      { value: "Page 1", label: "Google, “kaos anak explorer”" },
     ],
-    link: "https://example.com",
-    paper: "https://repository.example.ac.id",
-    cover: img("thesis-seo", "cover.jpg"),
+    cover: img("gafumi-store", "cover.jpg"),
     gallery: [
-      { src: img("thesis-seo", "01.jpg"), layout: "full", caption: "Search Console, before and after" },
-      { src: img("thesis-seo", "02.jpg"), layout: "half", caption: "Website, desktop" },
-      { src: img("thesis-seo", "03.jpg"), layout: "half", caption: "Website, mobile" },
+      { src: img("gafumi-store", "01-yoast-keyphrase.png"), layout: "half", style: "screenshot", caption: "Focus keyphrase in Yoast SEO" },
+      { src: img("gafumi-store", "02-yoast-meta.png"), layout: "half", style: "screenshot", caption: "SEO title, slug and meta description" },
+      { src: img("gafumi-store", "03-search-console.png"), layout: "full", style: "screenshot", caption: "Google Search Console: URL is on Google" },
+      { src: img("gafumi-store", "04-google-result.png"), layout: "full", style: "screenshot", caption: "Google search result for “kaos anak explorer”" },
     ],
   },
   {
-    slug: "product-launch",
-    title: "Product Launch",
-    discipline: "content-creation",
-    category: "Video",
+    slug: "sukadesain-studio",
+    title: "Suka Desain Studio",
+    discipline: "seo-specialist",
+    category: "Local SEO",
     year: 2025,
-    role: ["Concept", "Shooting", "Editing"],
-    client: "Client Name",
-    summary: "A launch film that shows the product in use instead of just telling people about it.",
+    role: ["Local SEO", "On-page SEO", "Analytics"],
+    client: "Suka Desain Studio",
+    tools: ["WordPress", "Google Search Console", "Google Analytics 4"],
+    summary:
+      "Local SEO for an interior design studio in West Jakarta that took its website to the first organic result for “konsultan interior di joglo”.",
     description: [
-      "Explain the brief and the concept behind the film.",
-      "Walk through the production and the final deliverables.",
+      "Suka Desain Studio is an interior design consultancy in Joglo, West Jakarta. People looking for an interior consultant search with their area in the query, and the results are dominated by the Google Maps business listings of competing studios.",
+      "I optimised the website around local search intent: a dedicated page for interior consultation in Joglo, with the title, meta description and content written around how people actually search for it, then tracked the results in Google Analytics.",
+      "The website ranked first in organic results for “konsultan interior di joglo”, right below the Maps listings. Over one month (30 Jun – 28 Jul 2025) it brought in 363 active users, and the consultation page was the most viewed page with 676 views. The website is no longer online; the screenshots below were taken while it was live.",
     ],
-    cover: img("product-launch", "cover.jpg"),
+    stats: [
+      { value: "#1", label: "Organic, “konsultan interior di joglo”" },
+      { value: "363", label: "Active users in one month" },
+      { value: "676", label: "Views on the consultation page" },
+    ],
+    cover: img("sukadesain-studio", "cover.jpg"),
     gallery: [
-      { src: img("product-launch", "01.jpg"), layout: "full" },
-      { src: img("product-launch", "02.jpg"), layout: "half" },
-      { src: img("product-launch", "03.jpg"), layout: "half" },
+      { src: img("sukadesain-studio", "01-google-result.png"), layout: "full", style: "screenshot", caption: "Google search for “konsultan interior di joglo”: first organic result" },
+      { src: img("sukadesain-studio", "02-analytics.png"), layout: "full", style: "screenshot", caption: "Google Analytics 4, 30 Jun – 28 Jul 2025" },
     ],
   },
-  {
-    slug: "social-series",
-    title: "Social Series",
-    discipline: "content-creation",
-    category: "Social Media",
-    year: 2024,
-    role: ["Content Strategy", "Social Media"],
-    summary: "A weekly content series planned, produced and published over six months.",
-    description: [
-      "Describe the series format, the audience, and the posting rhythm.",
-      "Share what worked, what you changed along the way, and the numbers at the end.",
-    ],
-    cover: img("social-series", "cover.jpg"),
-    gallery: [
-      { src: img("social-series", "01.jpg"), layout: "half" },
-      { src: img("social-series", "02.jpg"), layout: "half" },
-    ],
-  },                              // ← akhir projek Social Series (sudah ada)
-  {                                    // ← mulai projek BARU
-    slug: "wedding-film",
-    title: "Wedding Film",
-    discipline: "content-creation",
-    category: "Video",
-    year: 2026,
-    role: ["Shooting", "Editing"],
-    client: "Andi & Sari",
-    summary: "A wedding film that feels like the day itself, not a slideshow.",
-    description: [
-      "Paragraf pertama: latar belakang projek.",
-      "Paragraf kedua: apa yang lu kerjakan dan hasilnya.",
-    ],
-    cover: img("wedding-film", "cover.jpg"),
-    gallery: [
-      { src: img("wedding-film", "01.jpg"), layout: "full" },
-      { src: img("wedding-film", "02.jpg"), layout: "half" },
-      { src: img("wedding-film", "03.jpg"), layout: "half" },
-    ],
-    video: "https://www.youtube.com/embed/ID_VIDEO",
-  },                                   // ← akhir projek baru
 ];                                     // ← penutup daftar (jangan dihapus)
 
 export function getProject(discipline: string, slug: string) {
   return projects.find((p) => p.discipline === discipline && p.slug === slug);
 }
 
-/** Alamat halaman projek, contoh: /work/seo-specialist/thesis-seo */
+/** Alamat halaman projek, contoh: /work/seo-specialist/gafumi-store */
 export function projectUrl(p: Pick<Project, "discipline" | "slug">) {
   return `/work/${p.discipline}/${p.slug}`;
 }

@@ -17,12 +17,29 @@ export type CardItem = {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Card used on /work and on each discipline page. */
-export function ProjectCard({ item, index, meta }: { item: CardItem; index: number; meta: string }) {
+export function ProjectCard({
+  item,
+  index,
+  meta,
+  eager = false,
+}: {
+  item: CardItem;
+  index: number;
+  meta: string;
+  /** load right away (cards visible without scrolling) */
+  eager?: boolean;
+}) {
   return (
     <li className="archive__card">
       <Link href={item.href} className="archive__link">
         <div className="archive__media">
-          <Media src={item.cover} path={item.coverPath} alt={item.title} sizes="(max-width: 680px) 100vw, 50vw" />
+          <Media
+            src={item.cover}
+            path={item.coverPath}
+            alt={item.title}
+            sizes="(max-width: 680px) 100vw, 50vw"
+            eager={eager}
+          />
         </div>
         <div className="archive__info">
           <span className="label">{pad(index)}</span>

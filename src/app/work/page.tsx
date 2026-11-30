@@ -5,7 +5,7 @@
 //   src/app/page.tsx                          → /
 //   src/app/work/page.tsx                     → /work          ← file ini
 //   src/app/work/[discipline]/page.tsx        → /work/seo-specialist, ...
-//   src/app/work/[discipline]/[slug]/page.tsx → /work/seo-specialist/thesis-seo, ...
+//   src/app/work/[discipline]/[slug]/page.tsx → /work/seo-specialist/gafumi-store, ...
 //
 // File ini adalah "Server Component": jalan di server (atau saat build),
 // jadi boleh baca file di komputer (cek gambar ada / tidak).
@@ -20,7 +20,7 @@ import { WorkArchive } from "@/components/WorkArchive";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "All projects across SEO, web development, content creation and event organization.",
+  description: "All projects across SEO, web development and content creation.",
   alternates: { canonical: "/work" },
 };
 

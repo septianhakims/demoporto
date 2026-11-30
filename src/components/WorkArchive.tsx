@@ -96,6 +96,7 @@ export function WorkArchive({ items, filters }: Props) {
             item={p}
             index={items.indexOf(p) + 1}
             meta={`${p.disciplineTitle} · ${p.year}`}
+            eager={items.indexOf(p) < 2}
           />
         ))}
       </ul>

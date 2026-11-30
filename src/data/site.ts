@@ -7,7 +7,7 @@ export const site = {
   date: "November / 2026",
   intro:
     "Creative professional building content, websites, and search visibility for brands.",
-  tags: ["Content", "Web", "SEO", "Event"],
+  tags: ["Content", "Web", "SEO"],
 
   /**
    * Foto-foto di hero. Urutan = zona mouse dari KIRI ke KANAN.
@@ -20,9 +20,8 @@ export const site = {
    */
   poses: [
     { image: "/images/poses/camera.png", label: ["Content", "Creator"] },
-    { image: "/images/poses/default.png", label: ["Content • Web", "SEO • Event"], isDefault: true },
+    { image: "/images/poses/default.png", label: ["Content • Web", "SEO"], isDefault: true },
     { image: "/images/poses/laptop.png", label: ["Web Developer", "& SEO Specialist"] },
-    { image: "/images/poses/event.png", label: ["Event", "Organization"] },
   ],
 
   about:
@@ -32,7 +31,6 @@ export const site = {
     "Video & Photography",
     "Web Development (WordPress)",
     "SEO",
-    "Event Production",
   ],
   tools: [
     "Premiere Pro",

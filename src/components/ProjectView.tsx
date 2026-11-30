@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion, revealIn } from "@/lib/gsap";
@@ -7,6 +8,8 @@ import { Media } from "./Media";
 import { SectionHead } from "./SectionHead";
 import { Footer } from "./Footer";
 import { RollText } from "./Roll";
+import { InstagramEmbed } from "./InstagramEmbed";
+import { PostGrid, type PostItem } from "./PostGrid";
 
 export type ProjectViewProps = {
   title: string;
@@ -20,11 +23,22 @@ export type ProjectViewProps = {
   stats?: { value: string; label: string }[];
   link?: string;
   paper?: string;
+  instagram?: string;
+  reels?: string[];
+  posts?: PostItem[];
   summary: string;
   description: string[];
   video?: string;
   cover: { src: string | null; path: string };
-  gallery: { src: string | null; path: string; caption?: string; layout: "full" | "half" }[];
+  gallery: {
+    src: string | null;
+    path: string;
+    caption?: string;
+    layout: "full" | "half";
+    style: "photo" | "screenshot";
+    /** natural size, only for screenshots */
+    size: { width: number; height: number } | null;
+  }[];
   next: { href: string; title: string };
   index: number;
   total: number;
@@ -177,11 +191,16 @@ export function ProjectView(p: ProjectViewProps) {
               </div>
             )}
 
-            {(p.link || p.paper) && (
+            {(p.link || p.paper || p.instagram) && (
               <div className="overview__links" data-reveal>
                 {p.link && (
                   <a href={p.link} target="_blank" rel="noopener noreferrer" className="btn">
                     Visit website <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {p.instagram && (
+                  <a href={p.instagram} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                    View on Instagram <span aria-hidden="true">↗</span>
                   </a>
                 )}
                 {p.paper && (
@@ -218,9 +237,43 @@ export function ProjectView(p: ProjectViewProps) {
         </section>
       )}
 
+      {p.posts && p.posts.length > 0 && (
+        <section className="section project__posts">
+          <SectionHead index="02" label="Content" />
+          <PostGrid posts={p.posts} moreUrl={p.instagram} />
+        </section>
+      )}
+
+      {p.reels && p.reels.length > 0 && (
+        <section className="project__reels" data-reveal>
+          <span className="label">On Instagram</span>
+          <div className="reels__grid">
+            {p.reels.map((url) => (
+              <InstagramEmbed url={url} key={url} />
+            ))}
+          </div>
+        </section>
+      )}
+
       {p.gallery.length > 0 && (
         <section className="project__gallery">
-          {p.gallery.map((g, i) => (
+          {p.gallery.map((g, i) =>
+            g.style === "screenshot" && g.src && g.size ? (
+              // screenshot: shown whole at (at most) its real size on a dark panel
+              <figure className={`gallery__item gallery__item--${g.layout} gallery__item--shot`} key={i}>
+                <div className="gallery__inner">
+                  <Image
+                    src={g.src}
+                    alt={g.caption ?? `${p.title} ${i + 1}`}
+                    width={g.size.width}
+                    height={g.size.height}
+                    sizes={g.layout === "full" ? "(max-width: 680px) 100vw, 900px" : "(max-width: 680px) 100vw, 600px"}
+                    style={{ maxWidth: Math.round(g.size.width * 1.25) }}
+                  />
+                </div>
+                {g.caption && <figcaption className="label">{g.caption}</figcaption>}
+              </figure>
+            ) : (
             <figure className={`gallery__item gallery__item--${g.layout}`} key={i}>
               <div className="gallery__inner">
                 <Media
@@ -232,7 +285,8 @@ export function ProjectView(p: ProjectViewProps) {
               </div>
               {g.caption && <figcaption className="label">{g.caption}</figcaption>}
             </figure>
-          ))}
+            )
+          )}
         </section>
       )}
 

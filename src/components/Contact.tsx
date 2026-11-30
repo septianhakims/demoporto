@@ -4,24 +4,29 @@ import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion, revealIn } from "@/lib/gsap";
 import { SectionHead } from "./SectionHead";
 import { Footer } from "./Footer";
-import { RollText } from "./Roll";
 import { CopyEmail } from "./CopyEmail";
+import { RollText } from "./Roll";
 import { site, whatsappLink } from "@/data/site";
 
 export function Contact({ cv }: { cv: string | null }) {
   const root = useRef<HTMLElement>(null);
   const wa = whatsappLink();
 
+  // one quiet row of secondary links under the email
+  const links = [
+    ...(wa ? [{ label: "WhatsApp", href: wa }] : []),
+    ...site.socials.map((s) => ({ label: s.label, href: s.href })),
+  ];
+
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
       revealIn(root.current!);
-      gsap.from(".contact__big .line > span", {
+      gsap.from(".contact__email-text", {
         yPercent: 110,
-        duration: 1.4,
+        duration: 1.3,
         ease: "expo.out",
-        stagger: 0.1,
-        scrollTrigger: { trigger: ".contact__big", start: "top 85%" },
+        scrollTrigger: { trigger: ".contact__email", start: "top 88%" },
       });
     },
     { scope: root }
@@ -32,49 +37,39 @@ export function Contact({ cv }: { cv: string | null }) {
       <SectionHead index="03" label="Contact" />
 
       <p className="contact__lead" data-reveal>
-        Have a project in mind?
+        Have a project in mind? Let&apos;s work together.
       </p>
 
-      <a href={wa ?? `mailto:${site.email}`} className="contact__big" {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-        <span className="line">
-          <span>Let&apos;s work</span>
-        </span>
-        <span className="line">
-          <span>
-            together <i className="contact__arrow">&#8599;</i>
+      {/* the one thing to do here: email me */}
+      <div className="contact__main">
+        <a href={`mailto:${site.email}`} className="contact__email">
+          <span className="contact__email-clip">
+            <span className="contact__email-text">{site.email}</span>
           </span>
-        </span>
-      </a>
-
-      <div className="contact__row">
-        <div className="contact__reach" data-reveal>
-          <a href={`mailto:${site.email}`} className="contact__mail">
-            {site.email}
-          </a>
-          <div className="contact__actions">
-            <CopyEmail email={site.email} />
-            {wa && (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn--sm">
-                WhatsApp <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {cv && (
-              <a href={cv} download className="btn btn--ghost btn--sm">
-                Download CV <span aria-hidden="true">↓</span>
-              </a>
-            )}
-          </div>
+          <span className="contact__email-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+        <div data-reveal>
+          <CopyEmail email={site.email} />
         </div>
+      </div>
 
-        <ul className="contact__social" data-reveal>
-          {site.socials.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} target="_blank" rel="noopener noreferrer" className="roll">
-                <RollText>{s.label}</RollText>
+      <div className="contact__more" data-reveal>
+        <ul className="contact__links">
+          {links.map((l) => (
+            <li key={l.label}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className="roll">
+                <RollText>{l.label}</RollText>
               </a>
             </li>
           ))}
         </ul>
+        {cv && (
+          <a href={cv} download className="btn btn--ghost btn--sm">
+            Download CV <span aria-hidden="true">↓</span>
+          </a>
+        )}
       </div>
 
       <Footer />
