@@ -139,13 +139,6 @@ export const projects: Project[] = [
         caption: "Lomba Agustusan, HUT RI ke-81",
         video: true,
       },
-
-  {
-    file: "/videos/personal-work/edit-1.mp4",
-    types: ["Video Editing"],
-    image: img("personal-work", "edit-1.jpg"),
-    caption: "Judul singkat karyanya",
-  },
     ],
     cover: img("anak-padel-series", "cover.jpg"),
     gallery: [],

@@ -710,7 +710,8 @@ figure { margin: 0; }
   will-change: transform;
 }
 /* screenshots: whole image on a dark panel, caption underneath */
-.gallery__item--shot {
+/* doubled class so it also beats the mobile 4:3 rule for gallery items */
+.gallery__item.gallery__item--shot {
   aspect-ratio: auto;
   display: flex;
   flex-direction: column;
@@ -734,7 +735,7 @@ figure { margin: 0; }
   border-radius: 6px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
 }
-.gallery__item--shot figcaption { position: static; color: var(--muted); text-align: center; }
+.gallery__item.gallery__item--shot figcaption { position: static; color: var(--muted); text-align: center; }
 
 .gallery__item figcaption {
   position: absolute;
