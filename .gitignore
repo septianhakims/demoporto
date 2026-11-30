@@ -5,3 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 .env*.local
+
+# large original video files (compressed copies live in public/videos)
+design/*.mp4

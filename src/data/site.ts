@@ -25,7 +25,7 @@ export const site = {
   ],
 
   about:
-    "I'm Septian Hakim. I help brands get seen and found online: I make the content, build the website it lives on, and make sure people can find it on Google. I care about the story first, then every small detail that makes it work.",
+    "I'm Septian Hakim, bridging creativity, technology and visual communication. I focus on creative content development, visual production, digital media management and web development. I enjoy exploring ideas and turning them into digital work that is communicative, relevant and meaningful.",
   services: [
     "Content Production",
     "Video & Photography",
@@ -33,9 +33,11 @@ export const site = {
     "SEO",
   ],
   tools: [
-    "Premiere Pro",
-    "After Effects",
+    "CapCut",
+    "Canva",
     "Photoshop",
+    "Figma",
+    "VS Code",
     "WordPress",
     "Google Search Console",
     "Google Analytics",
@@ -52,7 +54,7 @@ export const site = {
   /** tampilkan tanda "Available for work" di hero */
   available: true,
 
-  email: "your@email.com",
+  email: "septianhakim111@gmail.com",
 
   /**
    * Nomor WhatsApp format internasional TANPA + dan spasi, contoh: "6281234567890".
@@ -65,10 +67,8 @@ export const site = {
   cv: "/cv-septian-hakim.pdf",
 
   socials: [
-    { label: "Instagram", href: "#" },
-    { label: "TikTok", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "YouTube", href: "#" },
+    { label: "Instagram", href: "https://www.instagram.com/septianhkim/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/septian-hakim-1b602244b/" },
   ],
 } as const;
 

@@ -34,7 +34,7 @@ export type Stat = {
 
 /** Satu postingan media sosial di dalam projek (lihat `posts`). */
 export type Post = {
-  /** link postingan Instagram (kosongkan kalau karyanya file sendiri) */
+  /** link postingan Instagram atau video YouTube (YouTube diputar langsung di website) */
   url?: string;
   /**
    * File video sendiri di public/, contoh: "/videos/personal-work/edit-1.mp4".
@@ -108,14 +108,13 @@ export const projects: Project[] = [
     year: 2026,
     role: ["Content Creation", "Graphic Design", "Social Media"],
     client: "Anak Padel Series × Dugout Club",
-    context: "Liga Padel Dugout Season 6 · Jul – Sep 2026",
+    context: "Jul – Sep 2026",
     tools: ["CapCut", "Canva"],
     summary:
-      "Content creator for Anak Padel Series, producing short-form video and graphic design for the community's Instagram throughout Liga Padel Dugout Season 6.",
+      "Content creator for Anak Padel Series, producing short-form video and graphic design for the community's Instagram.",
     description: [
-      "Anak Padel Series is a padel community in BSD City, Tangerang, and the organiser of Liga Padel Dugout. From July to September 2026 I handled its Instagram content for Season 6, covering the league from match days to sponsor announcements and community moments.",
+      "Anak Padel Series is a padel community in BSD City, Tangerang. From July to September 2026 I handled its Instagram content, covering match days, sponsor announcements and community moments.",
       "My work covered the full content cycle: planning ideas, shooting on location, editing short-form videos in CapCut, and designing feed posts and announcements in Canva. The goal was to keep the account active and consistent throughout the season, balancing informative posts with lighter, entertaining content that keeps the community engaged.",
-      "Graphic design work included sponsor announcements such as the official jersey reveal for Syamanah, the league's main sponsor, designed to give the sponsor clear visibility while staying consistent with the league's visual identity.",
     ],
     instagram: "https://www.instagram.com/anakpadelseries/",
     posts: [
@@ -123,7 +122,7 @@ export const projects: Project[] = [
         url: "https://www.instagram.com/p/DbGLy0smrqn/",
         types: ["Graphic Design"],
         image: img("anak-padel-series", "syamanah-jersey.jpg"),
-        caption: "Syamanah, official jersey apparel",
+        caption: "Official jersey announcement design",
       },
       {
         url: "https://www.instagram.com/reel/Db3LTIqyAjg/",
@@ -156,8 +155,8 @@ export const projects: Project[] = [
       "Social media content for Kalio Raya, a food brand, including collaborations with KOLs to introduce its menu to new audiences.",
     description: [
       "Kalio Raya is a food brand that relies on social media to bring in new customers. Alongside the brand's own content, I worked with KOLs (key opinion leaders) on collaboration videos, so the menu reached audiences who already trust those creators.",
-      "One example is a short video featuring Kalio Raya's pecel, presented as a pecel that's different from the usual: close-up shots of the sauce being poured over the rice, made to stop people mid-scroll and make them hungry.",
     ],
+    instagram: "https://www.instagram.com/ayamkalioraya_/",
     posts: [
       {
         url: "https://www.instagram.com/reel/DOVVtcLkj9p/",
@@ -211,6 +210,19 @@ export const projects: Project[] = [
         image: img("personal-work", "edit-3.jpg"),
         caption: "Kinetic typography edit #3",
       },
+      {
+        file: "/videos/personal-work/edit-4.mp4",
+        types: ["Video Editing"],
+        image: img("personal-work", "edit-4.jpg"),
+        caption: "Podcast clip with animated captions",
+      },
+      {
+        url: "https://youtu.be/kvie8f-5ssY",
+        types: ["Video Editing"],
+        image: img("personal-work", "ergonomi.jpg"),
+        caption: "Ergonomics at the computer: an explainer video",
+        video: true,
+      },
     ],
     cover: img("personal-work", "cover.jpg"),
     gallery: [],
@@ -236,36 +248,6 @@ export const projects: Project[] = [
       { src: img("portfolio-website", "02-hero-laptop.png"), layout: "full", style: "screenshot", caption: "Moving the mouse to the right switches the photo and label" },
       { src: img("portfolio-website", "03-work.png"), layout: "full", style: "screenshot", caption: "Work, grouped by field" },
       { src: img("portfolio-website", "05-mobile.png"), layout: "full", style: "screenshot", caption: "Mobile" },
-    ],
-  },
-  {
-    // ===== PROJEK MAGANG — isi data asli nanti =====
-    slug: "internship-website",
-    title: "Company Website",
-    discipline: "web-developer",
-    category: "Internship",
-    year: 2025,
-    role: ["Web Development", "SEO"],
-    context: "Internship · Company Name",
-    tools: ["WordPress", "Elementor", "Yoast SEO"],
-    summary:
-      "Rebuilt the company website during my internship so it loads faster, works on every screen and can be found on Google.",
-    description: [
-      "Problem: describe what was wrong with the old website, or why the company needed a new one.",
-      "Approach: explain the parts you handled yourself, such as structure, design, building pages in WordPress, speed optimisation and on-page SEO.",
-      "Result: what changed after launch, for example faster load times or better search visibility.",
-    ],
-    stats: [
-      { value: "95", label: "PageSpeed score" },
-      { value: "12", label: "Pages built" },
-      { value: "+40%", label: "Organic traffic" },
-    ],
-    link: "https://example.com",
-    cover: img("internship-website", "cover.jpg"),
-    gallery: [
-      { src: img("internship-website", "01.jpg"), layout: "full", caption: "Homepage, desktop" },
-      { src: img("internship-website", "02.jpg"), layout: "half", caption: "Mobile view" },
-      { src: img("internship-website", "03.jpg"), layout: "half", caption: "Service page" },
     ],
   },
   {

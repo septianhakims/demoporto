@@ -902,6 +902,8 @@ figure { margin: 0; }
   background: rgba(10, 10, 10, 0.94);
 }
 .lightbox__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
   width: 100%;
@@ -915,8 +917,18 @@ figure { margin: 0; }
   border-radius: 6px;
   background: #000;
 }
+.lightbox__frame {
+  display: block;
+  width: min(1100px, 100%);
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - 120px);
+  border: 0;
+  border-radius: 6px;
+  background: #000;
+}
 .lightbox__close {
   position: absolute;
+  z-index: 2; /* stay above the (animated) video area */
   top: clamp(12px, 2vw, 28px);
   right: clamp(12px, 2vw, 28px);
   width: 44px;
