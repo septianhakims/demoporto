@@ -235,7 +235,6 @@ export const projects: Project[] = [
       { src: img("portfolio-website", "01-hero.png"), layout: "full", style: "screenshot", caption: "Homepage hero" },
       { src: img("portfolio-website", "02-hero-laptop.png"), layout: "full", style: "screenshot", caption: "Moving the mouse to the right switches the photo and label" },
       { src: img("portfolio-website", "03-work.png"), layout: "full", style: "screenshot", caption: "Work, grouped by field" },
-      { src: img("portfolio-website", "04-project.png"), layout: "full", style: "screenshot", caption: "Project page with results and screenshots" },
       { src: img("portfolio-website", "05-mobile.png"), layout: "full", style: "screenshot", caption: "Mobile" },
     ],
   },
