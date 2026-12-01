@@ -8,3 +8,9 @@ next-env.d.ts
 
 # large original video files (compressed copies live in public/videos)
 design/*.mp4
+
+# AI-editor skill installs (not part of the website)
+/.*/
+/skills/
+/data/
+/skills-lock.json

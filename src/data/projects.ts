@@ -251,6 +251,31 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "avor-archive",
+    title: "AVØR Archive",
+    discipline: "web-developer",
+    category: "Concept Website",
+    context: "Personal project · Fictional brand",
+    year: 2026,
+    role: ["Web Design", "Front-end Development", "Motion"],
+    tools: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis", "Vercel"],
+    summary:
+      "A concept website for AVØR, a fictional fashion brand: an editorial visual archive for a black-and-white winter collection, built to be scrolled slowly and looked at closely.",
+    description: [
+      "AVØR is a brand I made up for this personal project, so I could design a full website without a client brief. It presents a winter collection the way a gallery would: few words, large type and every piece given room. The site opens on one subject shown from three angles, moves into an exhibition section where a jacket sits in front of oversized headlines, and ends in an archive of sixteen plates.",
+      "I built it with plain HTML, CSS and JavaScript, using GSAP (ScrollTrigger, SplitText, Draggable and Inertia) for scroll-driven animation and a draggable curved gallery, and Lenis for smooth scrolling. It's deployed on Vercel and adapts to mobile with its own layout.",
+      "All model photos and product images on the site are AI-generated; the brand, the clothing and the people shown are not real.",
+    ],
+    link: "https://avor-winter.vercel.app/",
+    cover: img("avor-archive", "cover.jpg"),
+    gallery: [
+      { src: img("avor-archive", "01-hero.png"), layout: "full", style: "screenshot", caption: "Hero: one subject, three angles" },
+      { src: img("avor-archive", "02-exhibition.png"), layout: "full", style: "screenshot", caption: "Exhibition section" },
+      { src: img("avor-archive", "03-archive.png"), layout: "full", style: "screenshot", caption: "Curved archive gallery and footer" },
+      { src: img("avor-archive", "04-mobile.png"), layout: "full", style: "screenshot", caption: "Mobile" },
+    ],
+  },
+  {
     slug: "gafumi-store",
     title: "Gafumi Store",
     discipline: "seo-specialist",
