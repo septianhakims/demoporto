@@ -23,6 +23,7 @@ export type ProjectViewProps = {
   stats?: { value: string; label: string }[];
   link?: string;
   paper?: string;
+  desktopFirst?: boolean;
   instagram?: string;
   reels?: string[];
   posts?: PostItem[];
@@ -121,6 +122,13 @@ export function ProjectView(p: ProjectViewProps) {
           </span>
         </div>
 
+        {p.desktopFirst && (
+          // only shown on small screens
+          <p className="desktop-note desktop-note--mobile">
+            <MonitorIcon /> This site is built for desktop. Open it on a larger screen for the full experience.
+          </p>
+        )}
+
         <h1 className="project__title" aria-label={p.title}>
           <SplitWords text={p.title} />
         </h1>
@@ -152,6 +160,12 @@ export function ProjectView(p: ProjectViewProps) {
             <div>
               <dt className="label">Context</dt>
               <dd>{p.context}</dd>
+            </div>
+          )}
+          {p.desktopFirst && (
+            <div>
+              <dt className="label">Best viewed on</dt>
+              <dd>Desktop</dd>
             </div>
           )}
           <div>
@@ -209,6 +223,13 @@ export function ProjectView(p: ProjectViewProps) {
                   </a>
                 )}
               </div>
+            )}
+
+            {p.desktopFirst && p.link && (
+              <p className="desktop-note" data-reveal>
+                <MonitorIcon /> Best experienced on a desktop browser: the scroll animations are designed for a
+                large screen.
+              </p>
             )}
           </div>
         </div>
@@ -310,6 +331,15 @@ export function ProjectView(p: ProjectViewProps) {
         <Footer />
       </section>
     </main>
+  );
+}
+
+function MonitorIcon() {
+  return (
+    <svg className="desktop-note__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M9 20h6M12 16v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
   );
 }
 

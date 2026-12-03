@@ -66,6 +66,12 @@ export type Project = {
   tools?: string[];
   /** angka hasil (PageSpeed, ranking, traffic, dll.) */
   stats?: Stat[];
+  /**
+   * true = website ini paling bagus dibuka di desktop (animasi scroll, layar lebar).
+   * Muncul keterangan "Best viewed on desktop" di info projek, dekat tombol
+   * Visit website, dan sebagai pengingat kecil saat dibuka di HP.
+   */
+  desktopFirst?: boolean;
   /** link website yang masih online → tombol "Visit website ↗" */
   link?: string;
   /** link skripsi di repository kampus → tombol "Read the thesis ↗" */
@@ -267,12 +273,70 @@ export const projects: Project[] = [
       "All model photos and product images on the site are AI-generated; the brand, the clothing and the people shown are not real.",
     ],
     link: "https://avor-winter.vercel.app/",
+    desktopFirst: true,
     cover: img("avor-archive", "cover.jpg"),
     gallery: [
       { src: img("avor-archive", "01-hero.png"), layout: "full", style: "screenshot", caption: "Hero: one subject, three angles" },
       { src: img("avor-archive", "02-exhibition.png"), layout: "full", style: "screenshot", caption: "Exhibition section" },
       { src: img("avor-archive", "03-archive.png"), layout: "full", style: "screenshot", caption: "Curved archive gallery and footer" },
       { src: img("avor-archive", "04-mobile.png"), layout: "full", style: "screenshot", caption: "Mobile" },
+    ],
+  },
+  {
+    slug: "villa-hakim",
+    title: "Villa Hakim",
+    discipline: "web-developer",
+    category: "Concept Website",
+    context: "Personal project · Fictional villa",
+    year: 2026,
+    role: ["Web Design", "Front-end Development", "Motion"],
+    tools: ["HTML", "CSS", "JavaScript", "Canvas", "Lenis", "Vercel"],
+    summary:
+      "A concept booking website for a private villa above the clouds of Puncak, told as one slow scroll from morning fog to dusk.",
+    description: [
+      "Villa Hakim is a place I made up for this personal project. The site walks visitors through a single day at the villa in six chapters, from morning fog and arrival to the rooms, the infinity pool and sunset, and ends with a reservation form.",
+      "I built it with plain HTML, CSS and JavaScript. Each chapter is an image sequence drawn on a canvas and driven by scroll, with Lenis for smooth scrolling, a preloader that prepares the frames first, and a separate layout for mobile. It's deployed on Vercel.",
+      "All photos of the villa, the rooms and the landscape are AI-generated; the villa and its location are not real.",
+    ],
+    link: "https://villahakim.vercel.app/",
+    desktopFirst: true,
+    cover: img("villa-hakim", "cover.jpg"),
+    gallery: [
+      { src: img("villa-hakim", "01-hero.png"), layout: "full", style: "screenshot", caption: "Hero: morning fog" },
+      { src: img("villa-hakim", "02-arrival.png"), layout: "full", style: "screenshot", caption: "Arrival, drawn frame by frame as you scroll" },
+      { src: img("villa-hakim", "03-room.png"), layout: "full", style: "screenshot", caption: "Rooms" },
+      { src: img("villa-hakim", "04-pool.png"), layout: "full", style: "screenshot", caption: "Infinity pool" },
+      { src: img("villa-hakim", "05-reservation.png"), layout: "full", style: "screenshot", caption: "Reservation form" },
+      { src: img("villa-hakim", "06-mobile.png"), layout: "full", style: "screenshot", caption: "Mobile" },
+    ],
+  },
+  {
+    slug: "kogl",
+    title: "KOGL",
+    discipline: "web-developer",
+    category: "Concept Website",
+    context: "Personal project · Fictional brand",
+    year: 2026,
+    role: ["Web Design", "Front-end Development", "Motion"],
+    tools: ["HTML", "CSS", "JavaScript", "Canvas", "Vercel"],
+    summary:
+      "A concept website for KOGL, a fictional perfume house whose bottles are carved from raw stone, told as a dark, slow scroll from a single bottle to the full collection.",
+    description: [
+      "KOGL is a fragrance brand I invented for this personal project. The site introduces it like a product film: a single bottle born in the dark, the cap lifting off as you scroll, then three stones and three scents, a short essay on the brand and the fragrance notes for each one.",
+      "I built it as a single page with plain HTML, CSS and JavaScript. The scroll-driven chapters are image sequences drawn on a canvas, with sections revealed as they come into view, and it's deployed on Vercel.",
+      "All bottles, stones and product photos on the site are AI-generated; the brand and its products are not real.",
+    ],
+    link: "https://parfumekogl.vercel.app/",
+    desktopFirst: true,
+    cover: img("kogl", "cover.jpg"),
+    gallery: [
+      { src: img("kogl", "01-hero.png"), layout: "full", style: "screenshot", caption: "Hero: Fragrance Beyond Form" },
+      { src: img("kogl", "02-born-in-the-dark.png"), layout: "full", style: "screenshot", caption: "Chapter 01: the bottle revealed as you scroll" },
+      { src: img("kogl", "03-carved-by-time.png"), layout: "full", style: "screenshot", caption: "The cap lifts frame by frame" },
+      { src: img("kogl", "04-collection.png"), layout: "full", style: "screenshot", caption: "Three stones, three stories" },
+      { src: img("kogl", "05-essence.png"), layout: "full", style: "screenshot", caption: "The essence" },
+      { src: img("kogl", "06-notes.png"), layout: "full", style: "screenshot", caption: "Fragrance notes" },
+      { src: img("kogl", "07-mobile.png"), layout: "full", style: "screenshot", caption: "Mobile" },
     ],
   },
   {

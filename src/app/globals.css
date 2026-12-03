@@ -984,6 +984,31 @@ figure { margin: 0; }
   color: var(--dim);
 }
 
+/* "best viewed on desktop" note on project pages */
+.desktop-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+/* beat `.overview__body p` (larger paragraph text) */
+.overview__body .desktop-note { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 20px; }
+.desktop-note__icon { flex-shrink: 0; margin-top: 1px; color: var(--dim); }
+.desktop-note--mobile { display: none; }
+@media (max-width: 900px) {
+  .desktop-note--mobile {
+    display: flex;
+    margin: 0 0 24px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--dim);
+  }
+}
+
 /* small buttons */
 .btn--sm { padding: 10px 16px; font-size: 12px; cursor: pointer; font-family: inherit; }
 

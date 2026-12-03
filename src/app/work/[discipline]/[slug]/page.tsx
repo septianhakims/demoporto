@@ -69,6 +69,7 @@ export default async function ProjectPage({ params }: Params) {
         stats={project.stats}
         link={project.link}
         paper={project.paper}
+        desktopFirst={project.desktopFirst}
         instagram={project.instagram}
         reels={project.reels}
         posts={project.posts?.map((post) => ({
